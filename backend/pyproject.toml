@@ -1,0 +1,29 @@
+[project]
+name = "dentalreach-backend"
+version = "1.0.0"
+description = "DentalReach AI backend (FastAPI + Claude Managed Agents)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+ignore = [
+    "E501",   # long lines are handled by the formatter where it matters
+    "B008",   # FastAPI dependency defaults
+    "S101",   # asserts are fine in tests/invariants
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107", "S311"]
+"migrations/**" = ["E", "W", "I", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning:passlib.*"]
